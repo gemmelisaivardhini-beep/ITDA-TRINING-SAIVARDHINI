@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memory Match Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- Header -->
+     <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            🧠 Memory Match
+        </div>
+
+        <div class="top-info">
+
+            <div class="box">
+                <h4>Moves</h4>
+                <span>{{ moves }}</span>
+            </div>
+
+            <div class="box">
+                <h4>Score</h4>
+                <span>{{ score }}</span>
+            </div>
+
+            <div class="box">
+                <h4>Time</h4>
+                <span>{{ timer }}</span>
+            </div>
+
+            <div class="box">
+                <h4>Best</h4>
+                <span>{{ bestScore }}</span>
+            </div>
+
+        </div>
+
+    </header>
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>Memory Match Game</h1>
+
+        <p>
+            Flip two matching cards before the timer reaches zero.
+        </p>
+
+    </section>
+
+    <!-- Controls -->
+
+    <section class="controls">
+
+        <select v-model="difficulty">
+
+            <option value="easy">Easy (4 × 4)</option>
+            <option value="medium">Medium (4 × 6)</option>
+            <option value="hard">Hard (6 × 6)</option>
+
+        </select>
+
+        <button @click="startGame">
+            ▶ Start Game
+        </button>
+
+        <button @click="restartGame">
+            🔄 Restart
+        </button>
+
+        <button @click="toggleTheme">
+            🌙 Theme
+        </button>
+
+    </section>
+
+    <!-- Progress -->
+
+    <div class="progress">
+
+        <div
+            class="progress-bar"
+            :style="{ width: progress + '%' }">
+        </div>
+
+    </div>
+
+    <!-- Game Board -->
+
+    <section
+        class="game-board"
+        :class="difficulty">
+
+        <div
+            v-for="card in cards"
+            :key="card.id"
+            class="card"
+            :class="{
+                flipped: card.flipped,
+                matched: card.matched
+            }"
+            @click="flipCard(card)"
+        >
+
+            <div class="card-inner">
+
+                <div class="card-front">
+                    ?
+                </div>
+
+                <div class="card-back">
+                    {{ card.icon }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Win Popup -->
+
+    <div
+        class="popup"
+        v-if="gameWon">
+
+        <div class="popup-content">
+
+            <h2>
+                🎉 Congratulations!
+            </h2>
+
+            <p>
+                You matched all the cards.
+            </p>
+
+            <h3>
+                Final Score : {{ score }}
+            </h3>
+
+            <h3>
+                Moves : {{ moves }}
+            </h3>
+
+            <button @click="restartGame">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            Memory Match Game © 2026
+        </p>
+
+    </footer>
+
+</div>
+
+<!-- Vue App -->
+<script src="app.js"></script>
+
+</body>
+</html>
