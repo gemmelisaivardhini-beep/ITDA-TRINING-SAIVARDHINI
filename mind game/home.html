@@ -3,183 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Memory Match Game</title>
-
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Memory Match | Mindful Play</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Vue 3 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 
 <body>
-
 <div id="app">
-
-    <!-- Header -->
-     <!-- Header -->
     <header class="header">
+        <a class="brand" href="#" aria-label="Memory Match home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-name">mindful<span>play</span></span>
+        </a>
 
-        <div class="logo">
-            🧠 Memory Match
+        <div class="top-info" aria-label="Game statistics">
+            <div class="stat-card">
+                <span class="stat-label">Moves</span>
+                <span class="stat-value">{{ moves }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Score</span>
+                <span class="stat-value">{{ score }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Time left</span>
+                <span class="stat-value">{{ timer }}<small>s</small></span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Personal best</span>
+                <span class="stat-value">{{ bestScore }}</span>
+            </div>
         </div>
-
-        <div class="top-info">
-
-            <div class="box">
-                <h4>Moves</h4>
-                <span>{{ moves }}</span>
-            </div>
-
-            <div class="box">
-                <h4>Score</h4>
-                <span>{{ score }}</span>
-            </div>
-
-            <div class="box">
-                <h4>Time</h4>
-                <span>{{ timer }}</span>
-            </div>
-
-            <div class="box">
-                <h4>Best</h4>
-                <span>{{ bestScore }}</span>
-            </div>
-
-        </div>
-
+        <a class="button button-secondary header-signin" href="login.html">Sign in <span aria-hidden="true">→</span></a>
     </header>
-    <!-- Hero -->
 
-    <section class="hero">
+    <main class="main-content">
+        <section class="hero">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE FOCUS goes a long way</span>
+            <h1>Make a match.<br><span>Find your focus.</span></h1>
+            <p>Turn over the cards, remember what you see, and match every pair before time runs out.</p>
+        </section>
 
-        <h1>Memory Match Game</h1>
+        <section class="game-panel" aria-label="Memory match game">
+            <div class="game-toolbar">
+                <label class="difficulty-control">
+                    <span class="control-label">Difficulty</span>
+                    <select v-model="difficulty" aria-label="Choose difficulty">
+                        <option value="easy">Easy · 4 × 4</option>
+                        <option value="medium">Medium · 4 × 6</option>
+                        <option value="hard">Hard · 6 × 6</option>
+                    </select>
+                </label>
 
-        <p>
-            Flip two matching cards before the timer reaches zero.
-        </p>
-
-    </section>
-
-    <!-- Controls -->
-
-    <section class="controls">
-
-        <select v-model="difficulty">
-
-            <option value="easy">Easy (4 × 4)</option>
-            <option value="medium">Medium (4 × 6)</option>
-            <option value="hard">Hard (6 × 6)</option>
-
-        </select>
-
-        <button @click="startGame">
-            ▶ Start Game
-        </button>
-
-        <button @click="restartGame">
-            🔄 Restart
-        </button>
-
-        <button @click="toggleTheme">
-            🌙 Theme
-        </button>
-
-    </section>
-
-    <!-- Progress -->
-
-    <div class="progress">
-
-        <div
-            class="progress-bar"
-            :style="{ width: progress + '%' }">
-        </div>
-
-    </div>
-
-    <!-- Game Board -->
-
-    <section
-        class="game-board"
-        :class="difficulty">
-
-        <div
-            v-for="card in cards"
-            :key="card.id"
-            class="card"
-            :class="{
-                flipped: card.flipped,
-                matched: card.matched
-            }"
-            @click="flipCard(card)"
-        >
-
-            <div class="card-inner">
-
-                <div class="card-front">
-                    ?
+                <div class="action-buttons">
+                    <button class="button button-primary" @click="startGame">
+                        <span aria-hidden="true">▶</span> Start game
+                    </button>
+                    <button class="button button-secondary" @click="restartGame">
+                        <span aria-hidden="true">↻</span> Restart
+                    </button>
+                    <button class="button button-icon" @click="toggleTheme" :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'">
+                        <span aria-hidden="true">{{ darkMode ? '☀' : '◐' }}</span>
+                    </button>
                 </div>
-
-                <div class="card-back">
-                    {{ card.icon }}
-                </div>
-
             </div>
 
-        </div>
+            <div class="progress-section">
+                <div class="progress-heading">
+                    <span>Pairs matched</span>
+                    <span>{{ Math.round(progress) }}%</span>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="Math.round(progress)">
+                    <div class="progress-bar" :style="{ width: progress + '%' }"></div>
+                </div>
+            </div>
 
-    </section>
+            <section class="game-board" :class="difficulty" aria-label="Memory cards">
+                <button
+                    v-for="card in cards"
+                    :key="card.id"
+                    type="button"
+                    class="card"
+                    :class="{ flipped: card.flipped, matched: card.matched }"
+                    :aria-label="card.flipped || card.matched ? `Card ${card.icon}` : 'Hidden card'"
+                    :aria-pressed="card.flipped || card.matched"
+                    @click="flipCard(card)">
+                    <span class="card-inner">
+                        <span class="card-front" aria-hidden="true">?</span>
+                        <span class="card-back" aria-hidden="true">{{ card.icon }}</span>
+                    </span>
+                </button>
+            </section>
+            <p class="game-tip"><span aria-hidden="true">✦</span> Take your time—every great match starts with a good memory.</p>
+        </section>
+    </main>
 
-    <!-- Win Popup -->
-
-    <div
-        class="popup"
-        v-if="gameWon">
-
+    <div class="popup" v-if="gameWon" role="dialog" aria-modal="true" aria-labelledby="win-title">
         <div class="popup-content">
-
-            <h2>
-                🎉 Congratulations!
-            </h2>
-
-            <p>
-                You matched all the cards.
-            </p>
-
-            <h3>
-                Final Score : {{ score }}
-            </h3>
-
-            <h3>
-                Moves : {{ moves }}
-            </h3>
-
-            <button @click="restartGame">
-                Play Again
-            </button>
-
+            <span class="win-icon" aria-hidden="true">✦</span>
+            <p class="eyebrow">WELL PLAYED</p>
+            <h2 id="win-title">You found them all.</h2>
+            <p class="win-description">A sharp eye and a great memory. Nice work!</p>
+            <div class="win-stats">
+                <div><span>Final score</span><strong>{{ score }}</strong></div>
+                <div><span>Total moves</span><strong>{{ moves }}</strong></div>
+            </div>
+            <button class="button button-primary" @click="restartGame">Play again <span aria-hidden="true">→</span></button>
         </div>
-
     </div>
 
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-            Memory Match Game © 2026
-        </p>
-
-    </footer>
-
+    <footer class="footer">A moment of play, a little more focus. <span>© 2026 Mindful Play</span></footer>
 </div>
 
-<!-- Vue App -->
 <script src="app.js"></script>
-
 </body>
 </html>

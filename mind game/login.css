@@ -1,0 +1,334 @@
+.header-signin {
+    flex-shrink: 0;
+}
+
+.login-layout {
+    width: min(100% - 40px, 920px);
+    margin: auto;
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr);
+    align-items: stretch;
+    gap: 20px;
+}
+
+.login-card {
+    padding: 44px clamp(25px, 5vw, 52px) 32px;
+    border: 1px solid rgba(226, 230, 239, .9);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 55px rgba(33, 48, 91, .08);
+}
+
+.login-heading {
+    text-align: center;
+}
+
+.login-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #d58b32;
+    background: #fff3df;
+    font-size: 22px;
+}
+
+.login-heading .eyebrow {
+    margin: 0;
+}
+
+.login-heading h1 {
+    margin: 9px 0 7px;
+    color: #17213a;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(25px, 4vw, 31px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.login-heading > p:last-child {
+    margin: 0;
+    color: #75809a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login-form {
+    margin-top: 29px;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form > label,
+.password-label label {
+    margin-bottom: 7px;
+    color: #3a4560;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-form input[type="email"],
+.password-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #e3e7f0;
+    border-radius: 10px;
+    outline: none;
+    color: #17213a;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-form input::placeholder {
+    color: #a4acc0;
+}
+
+.login-form input[type="email"]:focus,
+.password-field input:focus {
+    border-color: #7e8cef;
+    box-shadow: 0 0 0 3px rgba(83, 104, 232, .12);
+}
+
+.password-label {
+    margin-top: 17px;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 60px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    padding: 5px 0 5px 6px;
+    transform: translateY(-50%);
+    border: 0;
+    color: #6574d8;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-options {
+    margin: 15px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #75809a;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #5368e8;
+}
+
+.recovery-note {
+    color: #9aa3b6;
+    font-size: 10px;
+    text-align: right;
+}
+
+.login-submit {
+    width: 100%;
+    min-height: 46px;
+    font-size: 13px;
+}
+
+.login-status {
+    min-height: 16px;
+    margin: 10px 0 0;
+    color: #9a5d19;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.login-note {
+    margin: 13px 0 0;
+    color: #929bb0;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.guest-link {
+    width: fit-content;
+    margin: 16px auto 0;
+    display: block;
+    color: #5869db;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.guest-link:hover {
+    color: #4054d3;
+    text-decoration: underline;
+}
+
+.login-aside {
+    position: relative;
+    min-height: 450px;
+    padding: 47px 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(150deg, #6679eb 0%, #475bc8 100%);
+    box-shadow: 0 18px 45px rgba(67, 83, 185, .2);
+}
+
+.aside-kicker {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 16px;
+    color: rgba(255, 255, 255, .76);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    line-height: 1.6;
+}
+
+.login-aside h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(32px, 4.5vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    line-height: 1.15;
+}
+
+.login-aside > p:not(.aside-kicker) {
+    position: relative;
+    z-index: 1;
+    max-width: 260px;
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, .78);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.aside-orbit {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 330px;
+    height: 330px;
+    right: -160px;
+    top: -110px;
+}
+
+.orbit-two {
+    width: 245px;
+    height: 245px;
+    right: -118px;
+    top: -67px;
+}
+
+.aside-star {
+    position: absolute;
+    top: 66px;
+    right: 55px;
+    color: rgba(255, 255, 255, .75);
+    font-size: 20px;
+}
+
+.aside-decoration {
+    position: absolute;
+    right: 32px;
+    bottom: 23px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, .25);
+}
+
+.aside-decoration span:nth-child(2) {
+    color: rgba(255, 255, 255, .68);
+    font-size: 28px;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+@media (max-width: 720px) {
+    .login-layout {
+        width: min(100% - 28px, 440px);
+        padding: 28px 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .login-aside {
+        min-height: 225px;
+        padding: 30px;
+        border-radius: 18px;
+    }
+
+    .login-aside h2 {
+        font-size: 33px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-header {
+        flex-direction: row;
+        padding: 12px 16px;
+    }
+
+    .login-header .button {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .login-layout {
+        width: min(100% - 22px, 440px);
+        padding: 18px 0;
+    }
+
+    .login-card {
+        padding: 32px 22px 24px;
+        border-radius: 18px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .recovery-note {
+        text-align: left;
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Sign in | Mindful Play</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div id="app">
+    <header class="header login-header">
+        <a class="brand" href="home.html" aria-label="Mindful Play home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-name">mindful<span>play</span></span>
+        </a>
+        <a class="button button-secondary" href="home.html"><span aria-hidden="true">←</span> Back to game</a>
+    </header>
+
+    <main class="login-layout">
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="login-heading">
+                <span class="login-icon" aria-hidden="true">✦</span>
+                <p class="eyebrow">WELCOME BACK</p>
+                <h1 id="login-title">Good to see you.</h1>
+                <p>Sign in to pick up where your next great game begins.</p>
+            </div>
+
+            <form class="login-form" id="login-form">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <div class="password-label">
+                    <label for="password">Password</label>
+                </div>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required>
+                    <button class="password-toggle" id="password-toggle" type="button" aria-pressed="false">Show</button>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-option"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+                    <span class="recovery-note">Password recovery unavailable</span>
+                </div>
+
+                <button class="button button-primary login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="login-note">Authentication isn’t connected yet. Your credentials won’t be sent or stored.</p>
+            <a class="guest-link" href="home.html">Continue as a guest</a>
+        </section>
+
+        <aside class="login-aside" aria-label="About Mindful Play">
+            <span class="aside-orbit orbit-one"></span>
+            <span class="aside-orbit orbit-two"></span>
+            <span class="aside-star">✦</span>
+            <p class="aside-kicker">A CLEARER MIND, ONE MATCH AT A TIME</p>
+            <h2>Make room<br>for a little play.</h2>
+            <p>Take a short break, challenge your memory, and come back feeling refreshed.</p>
+            <div class="aside-decoration" aria-hidden="true"><span>✿</span><span>✦</span><span>✿</span></div>
+        </aside>
+    </main>
+
+    <footer class="footer">A moment of play, a little more focus. <span>© 2026 Mindful Play</span></footer>
+</div>
+<script src="login.js"></script>
+</body>
+</html>
